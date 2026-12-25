@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayoosha 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Great+Vibes&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(145deg,#fff0f5,#fce0eb,#fff7f9);
+ color:#79465b;
+ font-family:'Cairo',sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+.screen{
+ min-height:100vh;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:25px 18px;
+ animation:appear .8s ease;
+}
+
+.screen.active{display:flex}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+h1{font-size:clamp(27px,7vw,42px);margin:12px 0}
+p{line-height:2}
+
+.english{
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+ direction:ltr;
+ color:#bd6689;
+}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:13px 27px;
+ background:#d985a5;
+ color:white;
+ font-family:'Cairo',sans-serif;
+ font-size:16px;
+ cursor:pointer;
+ box-shadow:0 5px 15px #d985a544;
+ margin:10px;
+ transition:.2s;
+}
+
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:default}
+
+.small{font-size:13px;color:#ad8193}
+.heart{font-size:40px;animation:beat 1.2s infinite}
+
+@keyframes beat{50%{transform:scale(1.15)}}
+
+#countNumber{
+ font-size:90px;
+ color:#d4779a;
+ font-weight:800;
+}
+
+/* الكيكة */
+
+.cake-area{
+ position:relative;
+ width:min(310px,85vw);
+ height:230px;
+ margin:20px auto;
+}
+
+.cake-bottom{
+ position:absolute;
+ bottom:12px;
+ left:10%;
+ width:80%;
+ height:95px;
+ background:linear-gradient(#f6b4c8,#e991ae);
+ border-radius:15px 15px 25px 25px;
+ box-shadow:0 12px 0 #d77c9e;
+}
+
+.cake-bottom:before{
+ content:'';
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:27px;
+ background:#fff2f5;
+ border-radius:50%;
+}
+
+.cake-top{
+ position:absolute;
+ bottom:105px;
+ left:16%;
+ width:68%;
+ height:45px;
+ background:#fff0f5;
+ border-radius:50%;
+ box-shadow:0 8px 0 #f2b2c7;
+}
+
+.cake-drip{
+ position:absolute;
+ bottom:65px;
+ left:18%;
+ width:64%;
+ height:20px;
+ border-radius:0 0 20px 20px;
+ background:#fff0f5;
+}
+
+.cake-plate{
+ position:absolute;
+ bottom:0;
+ left:4%;
+ width:92%;
+ height:14px;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 4px 8px #b36b8733;
+}
+
+.cake-decoration{
+ position:absolute;
+ bottom:45px;
+ width:100%;
+ font-size:17px;
+ letter-spacing:9px;
+}
+
+.candle{
+ position:absolute;
+ width:10px;
+ height:48px;
+ background:repeating-linear-gradient(
+  45deg,#fff 0 5px,#e99ab5 5px 9px
+ );
+ border-radius:3px;
+ bottom:143px;
+ z-index:5;
+}
+
+.flame{
+ position:absolute;
+ width:12px;
+ height:18px;
+ background:radial-gradient(ellipse,#fff8a5 5%,#ffbd55 55%,#ff7c66 100%);
+ border-radius:50% 50% 45% 45%;
+ top:-19px;
+ left:-1px;
+ animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+ from{transform:rotate(-8deg) scale(.9)}
+ to{transform:rotate(8deg) scale(1.1)}
+}
+
+.flame.off{display:none}
+
+#birthdayCandle{
+ left:calc(50% - 5px);
+ bottom:145px;
+}
+
+#candles{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+}
+
+.wish-candle{
+ position:absolute;
+ width:8px;
+ height:34px;
+ bottom:143px;
+ background:repeating-linear-gradient(
+  45deg,#fff 0 4px,#d88baa 4px 7px
+ );
+ border-radius:3px;
+ z-index:6;
+}
+
+.wish-candle .flame{
+ width:10px;
+ height:14px;
+ top:-15px;
+}
+
+.wish-card{
+ width:min(360px,94%);
+ background:#fff9fb;
+ border:1px solid #f6d6e2;
+ border-radius:22px;
+ padding:20px 17px;
+ box-shadow:0 8px 25px #c77b9730;
+ margin:12px 0;
+ min-height:110px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.wish-number{color:#d17d9d;font-size:13px}
+#wishText{font-size:17px;font-weight:600;line-height:2}
+
+.progress{
+ width:min(280px,85%);
+ height:7px;
+ background:#f3d4e0;
+ border-radius:20px;
+ overflow:hidden;
+ margin:8px;
+}
+
+#progressBar{
+ height:100%;
+ width:0;
+ background:#d985a5;
+ transition:.4s;
+}
+
+/* الرسالة الأخيرة */
+
+.letter{
+ max-width:500px;
+ width:100%;
+ background:#fffafd;
+ padding:25px 21px;
+ border:1px solid #f5dce6;
+ border-radius:22px;
+ box-shadow:0 10px 35px #c77b9730;
+ text-align:right;
+ line-height:2.2;
+ font-size:15px;
+ white-space:pre-line;
+}
+
+.letter-title{
+ text-align:center;
+ font-family:'Great Vibes',cursive;
+ font-size:32px;
+ color:#c76d91;
+ direction:ltr;
+}
+
+.signature{
+ font-family:'Great Vibes',cursive;
+ font-size:36px;
+ color:#c76d91;
+ direction:ltr;
+ text-align:center;
+ margin-top:20px;
+}
+
+.floating{
+ position:fixed;
+ pointer-events:none;
+ animation:floatUp 5s linear forwards;
+ z-index:20;
+}
+
+@keyframes floatUp{
+ from{transform:translateY(0);opacity:1}
+ to{transform:translateY(-100vh);opacity:0}
+}
+
+.final-love{
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+ color:#c76d91;
+ direction:ltr;
+ text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- البداية -->
+
+<section class="screen active" id="intro">
+ <div class="heart">💗</div>
+ <p class="english">A little surprise for someone special</p>
+ <h1>Someone deserves a beautiful day...</h1>
+ <p>And today, that someone is YOU, Ayoosha! 🎀</p>
+ <button onclick="startCountdown()">Open your surprise 💌</button>
+ <p class="small">Made with lots of love ♡</p>
+</section>
+
+<!-- العد التنازلي -->
+
+<section class="screen" id="countdown">
+ <p class="english">Are you ready?</p>
+ <div id="countNumber">3</div>
+ <p>Something special is waiting for you... 💗</p>
+</section>
+
+<!-- الكيكة -->
+
+<section class="screen" id="cakeScreen">
+ <p class="english">Happy Birthday!</p>
+ <h1>It's your special day! 🎂</h1>
+ <p>Close your eyes, make a wish and blow your candle! 🕯️</p>
+
+ <div class="cake-area">
+  <div class="cake-bottom"></div>
+  <div class="cake-top"></div>
+  <div class="cake-drip"></div>
+  <div class="cake-decoration">♡ ✨ ♡ ✨ ♡</div>
+  <div class="cake-plate"></div>
+  <div class="candle" id="birthdayCandle">
+   <div class="flame" id="firstFlame"></div>
+  </div>
+ </div>
+
+ <button id="blowButton" onclick="blowFirstCandle()">Blow the candle 🕯️</button>
+ <p class="small">Make a beautiful wish, sweetheart...</p>
+</section>
+
+<!-- الأمنيات العشرون -->
+
+<section class="screen" id="wishesScreen">
+ <p class="english">20 wishes for you</p>
+ <h1>Twenty little wishes 💗</h1>
+ <p>كل شمعة أمنية، وكل أمنية من قلبي ليكِ.</p>
+
+ <div class="cake-area" id="wishCake">
+  <div class="cake-bottom"></div>
+  <div class="cake-top"></div>
+  <div class="cake-drip"></div>
+  <div class="cake-decoration">♡ ✨ ♡ ✨ ♡</div>
+  <div class="cake-plate"></div>
+  <div id="candles"></div>
+ </div>
+
+ <div class="progress">
+  <div id="progressBar"></div>
+ </div>
+
+ <p id="counter" class="small">0 / 20 candles</p>
+
+ <div class="wish-card">
+  <div class="wish-number" id="wishNumber">Your first wish ✨</div>
+  <div id="wishText">اضغطي على الزر لنضيف أول شمعة 💗</div>
+ </div>
+
+ <button id="nextWish" onclick="addCandle()">Add a candle 🕯️</button>
+</section>
+
+<!-- الرسالة الأخيرة -->
+
+<section class="screen" id="letterScreen">
+
+ <div class="heart">💗</div>
+ <p class="english">A letter from my heart</p>
+ <h1>For my Ayoosha 🎀</h1>
+
+ <div class="letter">
+
+  <div class="letter-title">
+   Happy birthday sweetheart 🎂💗
+  </div>
+
+  أيوشة حبيبي، اعذريني إنها جت متأخرة، والله ما نسيتك، بس انشغلت، وكنت كل مرة نقول بنبعتلها ونلهى مع العيلة. 🥹
+
+  كل سنة وإنتِ بألف خير يا رب، وإن شاء الله سنة تنضاف لعمرك بالخير والفرح، وتكون سنة سعيدة عليكِ ومليانة أفراح وإنجازات وتحقيق أمنيات.
+
+  ربي يديمك ليا وما يحرمنيش منك، ويديم صحبتنا ومحبتنا، ونفرحوا بتخرجك ونشوفوك في أعلى وأحسن المراتب والمناصب يا رب.
+
+  ربي يديم عليكِ ابتسامتك، ويرزقك بكل شيء حلو زيك، لأنك تستاهلي كل خير، وتستاهلي أيام حلوة تشبه قلبك.
+
+  عقبال مية سنة حلوة، وعام جديد في طاعة الرحمن، مليان بالرضا والبركة والتوفيق، وتكون كل أيامك القادمة أجمل من اللي قبلها.
+
+  <div style="text-align:center;margin-top:20px;color:#c76d91;font-weight:bold">
+   وبالمناسبة، حابة تعرفي إنك غالية عليّ كثير، وإن وجودك في حياتي من الأشياء اللي نحمد ربي عليها. نحبك كثير يا أيوشة، وإن شاء الله ما يحرمنيش منك ولا من صحبتك، وتفضلي ديماً مبسوطة ومحققة كل اللي تتمنيه. 💗
+  </div>
+
+  <div class="signature">
+   Love you so much, sweetheart ♡
+  </div>
+
+ </div>
+
+ <p style="margin-top:25px;font-size:19px">
+ And one last thing...
+ </p>
+
+ <h2 style="color:#c76d91">
+ You deserve all the happiness in the world. 💗
+ </h2>
+
+ <p class="final-love">Forever grateful for you ♡</p>
+ <p class="small">Made with love, just for you.</p>
+
+ <div class="heart">🎀</div>
+
+</section>
+
+<script>
+
+const wishes = [
+"أتمنى أن تكون أيامك القادمة أجمل مما تمنّيتِ. 💗",
+"تستحقين دائماً الأفضل، فلا تقبلي بأقل مما يسعد قلبك.",
+"أتمنى أن تضحكي كثيراً، وألا تجد الأحزان طريقاً طويلاً إليكِ.",
+"أن يفتح الله لكِ أبواباً لم تتخيلي يوماً أنها ستُفتح.",
+"أن تتحقق أمنية تحتفظين بها في قلبك منذ زمن.",
+"أن تحيطي دائماً بأشخاص يعرفون قيمتك.",
+"أن يكون النجاح رفيق خطواتك أينما ذهبتِ.",
+"أن تري نفسك يوماً في المكان الذي طالما حلمتِ به.",
+"أن يرزقك الله راحة البال وطمأنينة القلب.",
+"أن لا تنطفئ فيكِ روح الطموح أبداً.",
+"أن تكون ضحكتك حاضرة في كل مناسباتك الجميلة.",
+"أن يعوّضك الله عن كل لحظة صعبة بأيام تستحقينها.",
+"أن تجربي أشياء جديدة وتصنعي ذكريات لا تُنسى.",
+"أن يرزقك الله حباً صادقاً وقلوباً لا تتغير.",
+"أن تكون عائلتك دائماً بخير وسعادة.",
+"أن تحققي إنجازات تفتخرين بها.",
+"أن تزوري أماكن طالما حلمتِ بزيارتها.",
+"أن يرزقك الله من الخير أكثر مما دعوتِ به.",
+"أن تكون سنتك القادمة مليئة بالمفاجآت الجميلة.",
+"أن يجعلك الله في عامك الجديد أقرب إليه، وأسعد بقضائه، وأجمل حالاً من كل عام مضى. 🤍"
+];
+
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function startCountdown(){
+ showScreen('countdown');
+
+ let n=3;
+ document.getElementById('countNumber').textContent=n;
+
+ let timer=setInterval(()=>{
+  n--;
+
+  if(n>0){
+   document.getElementById('countNumber').textContent=n;
+  }else{
+   clearInterval(timer);
+   document.getElementById('countNumber').textContent='🎂';
+   setTimeout(()=>showScreen('cakeScreen'),700);
+  }
+ },1000);
+}
+
+function blowFirstCandle(){
+ document.getElementById('firstFlame').classList.add('off');
+
+ document.getElementById('blowButton').disabled=true;
+ document.getElementById('blowButton').textContent='Your wish is on its way 💗';
+
+ setTimeout(()=>{
+  showScreen('wishesScreen');
+ },1300);
+}
+
+let current=0;
+
+function addCandle(){
+
+ if(current>=20)return;
+
+ current++;
+
+ const candles=document.getElementById('candles');
+ const candle=document.createElement('div');
+
+ candle.className='wish-candle';
+
+ // توزيع عشرين شمعة على سطح الكيكة
+
+ const positions=[
+  [25,40,55,70],
+  [15,35,55,75],
+  [25,45,65,85],
+  [15,35,55,75],
+  [30,50,70,90]
+ ];
+
+ const row=Math.floor((current-1)/4);
+ const col=(current-1)%4;
+ const x=positions[row][col];
+
+ candle.style.left=x+'%';
+ candle.style.bottom=(143+(row%2)*3)+'px';
+
+ const flame=document.createElement('div');
+ flame.className='flame';
+
+ candle.appendChild(flame);
+ candles.appendChild(candle);
+
+ document.getElementById('wishNumber').textContent=
+ 'Wish number '+current+' of 20 ✨';
+
+ document.getElementById('wishText').textContent=
+ wishes[current-1];
+
+ document.getElementById('counter').textContent=
+ current+' / 20 candles';
+
+ document.getElementById('progressBar').style.width=
+ (current/20*100)+'%';
+
+ createHearts();
+
+ const button=document.getElementById('nextWish');
+
+ if(current===20){
+  button.textContent='Open your birthday letter 💌';
+  button.onclick=()=>{
+   showScreen('letterScreen');
+   createHearts();
+  };
+ }else{
+  button.textContent='Add the next candle 🕯️';
+ }
+}
+
+function createHearts(){
+
+ for(let i=0;i<3;i++){
+
+  const h=document.createElement('div');
+
+  h.className='floating';
+  h.textContent=['💗','✨','💕'][i];
+
+  h.style.left=Math.random()*90+'%';
+  h.style.bottom='0px';
+  h.style.fontSize='22px';
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),5000);
+ }
+
+}
+
+</script>
+
+</body>
+</html>
